@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Your Order</title>
+    <!-- Simple nice styles mirroring index.html -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; margin: 0; padding: 2rem; color: #333; }
+        .card { max-width: 500px; margin: 0 auto; background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        h1 { color: #e23744; margin-top: 0; }
+        .item-details { display: flex; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+        .item-image { width: 100px; height: 100px; border-radius: 8px; background-size: cover; background-position: center; margin-right: 1rem; background-color: #eee; }
+        .item-info h2 { margin: 0 0 0.5rem 0; }
+        .price { color: #28a745; font-weight: bold; font-size: 1.2rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .btn-container { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn { flex: 1; padding: 1rem; text-align: center; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 1rem; }
+        .btn-confirm { background-color: #28a745; color: white; }
+        .btn-cancel { background-color: #eee; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Confirm Your Order</h1>
+        <div class="item-details">
+            <div class="item-image" {% if item.image %}style="background-image: url('{{ item.image.url }}');"{% endif %}></div>
+            <div class="item-info">
+                <h2>{{ item.name }}</h2>
+                <div class="price">₹{{ item.price }}</div>
+                <div style="color: #666; margin-top: 0.5rem;">From: {{ item.restaurant.name }}</div>
+            </div>
+        </div>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="customer_name">Your Name</label>
+                <input type="text" id="customer_name" name="customer_name" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+            </div>
+            <div class="btn-container">
+                <a href="{% url 'home' %}" class="btn btn-cancel">Cancel Order</a>
+                <button type="submit" class="btn btn-confirm">Confirm Order</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

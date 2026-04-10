@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Successful</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; margin: 0; padding: 2rem; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .card { text-align: center; background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .success-icon { font-size: 4rem; color: #28a745; margin-bottom: 1rem; }
+        h1 { color: #333; margin-top: 0; }
+        .btn { display: inline-block; background-color: #e23744; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 2rem; transition: transform 0.2s; }
+        .btn:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="success-icon">✅</div>
+        <h1>Order Placed Successfully!</h1>
+        <p>Your delicious food is being prepared.</p>
+        <a href="{% url 'home' %}" class="btn">Back to Menu</a>
+    </div>
+</body>
+</html>
